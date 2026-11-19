@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#d9f2ef" />
+  <meta name="description" content="A calm, personal workspace for your studies and notes." />
+  <title>Solara Workplace — your study space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+      startup: { typeset: false }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+</head>
+<body data-theme="dark">
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#home" aria-label="Solara Workplace home">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M21.5 3.5c1.3 8-3.9 10.3-2.2 15.3 1 3 4.1 3.3 5.6.8 1.4-2.3 1.3-5.1 1.1-7.2 5.6 4.5 8.5 9.4 7.7 15.1-.9 6.2-6 9.7-12.7 9.7-8 0-13.1-5.2-13.1-12.1 0-5.1 3-9.3 8.1-13.9-.3 4.4.8 6.4 2.1 6.4 2 0 .8-4.5 3.4-8.2Z" fill="currentColor"/><path d="M20.5 25c-3 2.2-4.6 4.1-4.6 6.3 0 2 1.7 3.5 4.1 3.5s4.2-1.4 4.2-3.7c0-2-1.4-3.8-3.7-6.1Z" fill="#fff" fill-opacity=".9"/></svg></span>
+      <span class="brand-name">solara<span>workplace</span></span>
+    </a>
+    <div class="topbar-right"><span class="topbar-note"><span class="live-dot"></span> Your little corner of calm</span><button class="icon-button sound-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn on soothing rain"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 15.5a4.5 4.5 0 1 1 .8-8.93A6 6 0 0 1 19 9.5a3.5 3.5 0 0 1-.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m8 18-1 2m6-2-1 2m6-2-1 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Rain sound</span><span class="switch"><span></span></span></button><label class="volume-control" for="rainVolume"><span>Volume</span><input id="rainVolume" type="range" min="0" max="100" value="35" aria-label="Rain sound volume"><output id="rainVolumeValue" for="rainVolume">35%</output></label></div>
+  </header>
+
+  <main id="home">
+    <section class="welcome-row">
+      <div><div class="eyebrow"><span class="sun-icon">✳</span> A brighter way to study</div><h1>Make room for<br /><span>what you're learning.</span></h1><p class="intro">Your notes, your materials, your pace. Settle in and make today count.</p></div>
+      <div class="date-pill glass"><div class="local-clock"><span class="date-sun">☼</span><div><span class="clock-label">LOCAL TIME</span><strong id="clockTime">--:--:--</strong><span id="todayLabel">Loading date…</span></div></div><div class="location-block"><span id="locationLabel" aria-live="polite">Detecting your city &amp; state…</span><button class="location-edit" id="editLocation" type="button" title="Set your city and state manually">Set manually</button><form class="location-form" id="locationForm" hidden><input id="cityInput" maxlength="48" placeholder="City" aria-label="City" required><input id="stateInput" maxlength="48" placeholder="State" aria-label="State" required><button type="submit">Save</button></form></div></div>
+    </section>
+
+    <section class="focus-bar glass" aria-label="Pomodoro timer">
+      <span class="focus-mark" aria-hidden="true">◷</span>
+      <div class="focus-copy"><span class="step-label">POMODORO</span><span id="timerPhase">Ready for a focus session</span></div>
+      <strong class="timer-display" id="pomodoroTime" aria-live="polite">25:00</strong>
+      <div class="timer-actions"><button class="timer-start" id="timerStart" type="button">Start Pomodoro</button><button class="timer-reset" id="timerReset" type="button" aria-label="Reset timer">↺</button></div>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="chat-card glass" aria-labelledby="chatTitle">
+        <div class="chat-heading">
+          <div><span class="step-label">YOUR STUDY COMPANION</span><h2 id="chatTitle">Ask Solara</h2></div>
+          <span class="chat-online" id="chatConnection"><span></span> Checking GPT…</span>
+        </div>
+        <p class="card-subtitle">Ask questions, work through ideas, or get help with your notes.</p>
+        <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Chat messages">
+          <div class="message assistant-message"><span class="message-avatar">✳</span><div class="message-bubble"><strong>Hi, I’m Solara.</strong><br />What are you studying today? Ask me to explain a concept, make a study plan, or help you understand your notes.</div></div>
+        </div>
+        <div class="suggestions" aria-label="Try asking"><button type="button" data-prompt="Explain a difficult topic in simple terms">Explain a topic</button><button type="button" data-prompt="Help me make a study plan for this week">Make a study plan</button><button type="button" data-prompt="Quiz me on a subject I am studying">Quiz me</button></div>
+        <form class="chat-form" id="chatForm">
+          <label class="visually-hidden" for="chatInput">Message Solara</label>
+          <textarea id="chatInput" rows="1" maxlength="6000" placeholder="Ask anything about what you're learning…" required></textarea>
+          <button class="send-button" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Zm7 1 7-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <p class="chat-disclaimer" id="chatStatus" aria-live="polite">Selected PDFs are sent with your question so Solara can answer from the document.</p>
+      </section>
+
+      <div class="right-column">
+        <section class="reader-card glass" aria-labelledby="readerHeading">
+          <div class="reader-heading"><div><span class="step-label">YOUR READING</span><h2 id="readerHeading">PDF reader</h2></div><label class="drop-zone" id="dropZone" for="fileInput" tabindex="0" role="button" aria-label="Drop or choose a study document"><input id="fileInput" type="file" accept=".pdf,.doc,.docx,.txt,.md,.ppt,.pptx,.rtf" multiple /><span class="file-illustration"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 5.5h15l9 9V40a2.5 2.5 0 0 1-2.5 2.5h-21A2.5 2.5 0 0 1 11 40V8a2.5 2.5 0 0 1 2-2.5Z" fill="#fff" fill-opacity=".72" stroke="currentColor" stroke-width="1.6"/><path d="M28 6v9h9M17 25h14M17 31h14M17 37h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M24 17v5m-3-3 3 3 3-3" stroke="#40a98b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Add materials</strong><span class="drop-browse">Drop or browse</span></label><a class="reader-download" id="readerDownload" hidden download>Download</a></div>
+          <ul class="file-list" id="fileList" aria-live="polite"></ul>
+          <p class="reader-caption" id="readerCaption">Upload a PDF, then read it here while you chat with Solara.</p>
+          <div class="document-viewer" id="documentViewer"><div class="reader-empty"><span class="reader-empty-icon">▤</span><strong>Your document will appear here</strong><span>Choose a PDF or drop one above to start reading.</span></div></div>
+        </section>
+
+      </div>
+    </section>
+    <footer><span>Take a breath. You're right where you need to be.</span><span class="footer-sun">✳ &nbsp; MADE FOR SUNNY STUDY DAYS</span></footer>
+  </main>
+  <script defer src="app.js"></script>
+</body>
+</html>
+
